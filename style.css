@@ -1,0 +1,712 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1e40af;
+    --text-color: #1f2937;
+    --light-bg: #f3f4f6;
+    --border-color: #e5e7eb;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: #ffffff;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Навигация */
+.navbar {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+.nav-links a:hover {
+    opacity: 0.8;
+}
+
+/* Героический раздел */
+.hero {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    opacity: 0.95;
+}
+
+/* Раздел продуктов */
+.products-section {
+    padding: 3rem 0;
+}
+
+.products-section h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: var(--secondary-color);
+}
+
+/* Фильтры */
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 0.7rem 1.5rem;
+    border: 2px solid var(--primary-color);
+    background: white;
+    color: var(--primary-color);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Сетка продуктов */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+/* Карточка продукта */
+.product-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.product-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    transform: translateY(-5px);
+}
+
+.product-card.hidden {
+    display: none;
+}
+
+.product-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--light-bg);
+    padding-bottom: 0.5rem;
+}
+
+.product-header h3 {
+    font-size: 1.3rem;
+    color: var(--secondary-color);
+}
+
+.version-badge {
+    background: var(--light-bg);
+    padding: 0.3rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.product-image {
+    font-size: 4rem;
+    text-align: center;
+    margin: 1rem 0;
+    background: var(--light-bg);
+    padding: 2rem;
+    border-radius: 8px;
+}
+
+/* Характеристики */
+.specs {
+    margin: 1.5rem 0;
+}
+
+.specs h4 {
+    color: var(--secondary-color);
+    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+}
+
+.specs ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.specs li {
+    padding: 0.4rem 0;
+    font-size: 0.9rem;
+    color: #4b5563;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.specs li:before {
+    content: "•";
+    color: var(--primary-color);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+/* Плюсы и минусы */
+.pros-cons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.pros, .cons {
+    padding: 1rem;
+    border-radius: 8px;
+    background: var(--light-bg);
+}
+
+.pros h4 {
+    color: var(--success-color);
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+}
+
+.cons h4 {
+    color: var(--danger-color);
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+}
+
+.pros ul, .cons ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.pros li, .cons li {
+    padding: 0.3rem 0;
+    font-size: 0.85rem;
+    padding-left: 1.2rem;
+    position: relative;
+}
+
+.pros li:before {
+    content: "✓";
+    color: var(--success-color);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.cons li:before {
+    content: "✕";
+    color: var(--danger-color);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+/* Цена */
+.price {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    font-weight: bold;
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--light-bg);
+}
+
+/* О сайте */
+.about-section {
+    background: var(--light-bg);
+    padding: 3rem;
+    border-radius: 12px;
+    margin: 3rem 0;
+    text-align: center;
+}
+
+.about-section h2 {
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.about-section p {
+    font-size: 1.1rem;
+    color: #666f81;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Подвал */
+footer {
+    background: var(--secondary-color);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+/* Адаптивный дизайн */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .nav-links {
+        gap: 1rem;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pros-cons {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        gap: 0.5rem;
+    }
+
+    .filter-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+       
+        body {
+            color:#3b5df5;
+            font-family: sans-serif; 
+            max-width: 500px;        
+            margin: 40px auto;       
+            padding: 0 20px;         
+            background-color: #a1a09a; 
+             background-image: url("media9/281.gif");
+        }
+         .
+      
+ .news2{ 
+            padding: 100px;           
+            margin-bottom: 20px;     
+            border: 3px solid #323642; 
+color: #ec9717;
+         
+            background-image: url("media9/xiaomi17.jpg");}
+
+
+
+
+        
+   
+
+
+
+
+
+.header {
+    background-color: #3c4b57;
+    color: #ffffff;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+}
+
+.logo span {
+    color: #00a8ff;
+}
+
+.nav a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.3s;
+}
+
+.nav a:hover {
+    color: #00a8ff;
+}
+ 
+
+ .news3{ 
+            padding: 120px;           
+            margin-bottom: 100px;     
+            border: 3px solid #323642; 
+color: #305ae4;
+         
+            background-image: url("media9/27.jpg");}
+
+.btn-xiaomi {
+    color: #ff0800 ; 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+body {
+    background-color: #f5f6fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Шапка сайта */
+.header {
+    background-color: #1e272e;
+    color: #ffffff;
+    padding: 15px 30px;
+    margin-bottom: 30px;
+    border-radius: 600px;
+    margin-right: 20px;
+    gap: 20px;
+}
+    
+
+
+.container-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo h1 {
+    font-size: 24px;
+    margin: 0;
+}
+
+.logo span {
+    color: #ff6900;
+}
+
+.nav a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+}
+
+/* Главный заголовок сайта */
+.main-title {
+    text-align: left;
+    margin-bottom: 30px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 10px;
+}
+
+.main-title h1 {
+    font-size: 28px;
+    color: #1e272e;
+    margin-bottom: 5px;
+}
+
+.main-title p {
+    color: #718093;
+    margin: 0;
+}
+
+/* ГЛАВНАЯ СЕТКА: Делит экран на два столбика с большим разрывом */
+.main-grid {
+    display: flex;
+    gap: 550px; /* Большое расстояние между левым и правым столбиками */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ЛЕВЫЙ СТОЛБИК С ТЕЛЕФОНАМИ */
+.phones-row {
+    display: flex;
+    flex-direction: column; 
+    gap: 40px; /* Расстояние между карточками телефонов */
+    width: 350px; 
+    flex-shrink: 0; 
+}
+
+/* ПРАВЫЙ СТОЛБИК */
+.right-column {
+     margin-top: -215px;
+    flex-grow: 1; 
+    background-color: #f0f0f0;
+    padding: 15px;
+    border-radius: 8px;
+    border: 3px solid #1f41ca;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    height: fit-content;
+     border-radius: 600px;
+     background-image: url("media9/2камера.png");
+     background-size: 100% 100%;
+     
+}
+
+.right-column h2 {
+    color: #4487b0;
+    margin-top: 0;
+    font-size: 24px;
+}
+
+Общие стили для карточек телефонов 
+.news, .news2, .news3 {
+    background-color: #ffffff;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-radius: 0 8px 8px 0; 
+    border-top: 1px solid #dcdde1;
+    border-right: 1px solid #dcdde1;
+    border-bottom: 1px solid #dcdde1;
+}
+
+рамки для карточек с уникальными цветами
+.news {
+    border-left: 6px solid #00a8ff;   Vivo 
+}
+
+.news2 {
+    border-left: 6px solid #ff6900; ксяоми
+}
+
+.news3 {
+    border-left: 6px solid #1428a0; самса
+}
+
+.news h2, .news2 h2, .news3 h2 {
+    color: #3540d8;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.news p, .news2 p, .news3 p {
+    color: #471fb4;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+стили для ссылок-кнопок
+.btn-link {
+    display: inline-block;
+    padding: 10px 20px;    
+    color: #ffffff; 
+    text-decoration: none; 
+    border-radius: 4px;    
+    font-size: 14px;
+    font-weight: bold;
+   
+}
+
+
+
+
+
+
+кнопки для брендов с уникальными цветами
+
+
+.btn-zflip {
+    background-color: #ad6119; 
+}
+.btn-xiaomi          {
+border-radius: 20px;
+    
+    background-color: #ff6900; }
+.btn-samsung        {border-radius: 15px;
+    background-color: #1983ad; } 
+
+
+.flip7 {
+    background-image: url("media9/7flip.jpg");
+    background-size: cover; 
+    background-position: center; 
+    margin-bottom: 20px;     
+    border: 3px solid #4d3a42; 
+    border-left: 6px solid #775362; 
+    color: #15f0cb;   
+    padding: 50px; 
+    width: 350px;
+    height: fit-content; 
+    background-size: 100% 100%;
+    margin-left: 825px;
+    margin-top: -935px;
+     border-radius: 10px;
+}
+    .flip8{  
+         background-image: url("media9/227.jpg");
+    background-size: cover; 
+    background-position: center; 
+    margin-bottom: 20px;     
+    border: 3px solid #ca8aa5; 
+    border-left: 6px solid #775362; 
+    color: #15f0cb;   
+    padding: 20px; 
+    width: 350px;
+    height: fit-content; 
+    background-size: 100% 100%;
+    margin-left: 825px;
+    margin-top: 50px;
+    border-radius: 10px;
+
+      
+}
+
+
+
+
+
+
+
+  .news{ 
+            padding: 50px;
+            margin-bottom: 20px;
+            border: 3px solid #2b3c49; 
+
+
+ 
+
+
+
+
+
+            background-image: url("media9/vivo x300.png");
+    background-position: center; 
+    background-repeat: no-repeat; 
+    background-size: 100% 100%;
+color: #0097e6;}
+.btn-vivo{
+    color: #00e6c7;
+}
+.news {
+    border-left: 6px solid #00a8ff;}
+.news2{background-image: url("media9/xiaomi17.jpg");
+    background-position: center; 
+    background-repeat: no-repeat; 
+    background-size: 100% 100%;}
+.news3{background-image: url("media9/27.jpg");
+    background-position: center; 
+    background-repeat: no-repeat; 
+    background-size: 100% 100%;}
+
+.btn-vivo1{border-radius: 20px;
+    
+    background-color: #ff6900; }
+
+.vivi9 {
+    background-image: url("media9/vivi.jpg");
+    background-position: center; 
+    background-repeat: no-repeat; 
+    background-size: cover; /* Заменили 100% 100%, чтобы фоновое фото не искажалось при уменьшении */
+    
+    /* ИСПРАВЛЕНИЕ: Уменьшаем внутренний отступ */
+    padding: 20px;          /* Карточка мгновенно станет компактнее и перестанет тянуться вниз */
+    
+    margin-bottom: 20px;
+    border: 3px solid #2b3c49; 
+    margin-top: 100px;
+    margin-left: 825px;    
+    width: 350px;
+    height: fit-content;    /* Высота будет ровно по размеру текста */
+}
+
+
+
+
